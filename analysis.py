@@ -17,6 +17,7 @@ SOURCE = (
     "IBMDeveloperSkillsNetwork-DA0101EN-SkillsNetwork/labs/"
     "FinalModule_Coursera/data/kc_house_data_NaN.csv"
 )
+LOCAL_DATA = Path(__file__).with_name("king-county-housing-analysis.csv")
 FEATURES = [
     "floors", "waterfront", "lat", "bedrooms", "sqft_basement", "view",
     "bathrooms", "sqft_living15", "sqft_above", "grade", "sqft_living",
@@ -25,7 +26,8 @@ FEATURES = [
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", default=SOURCE, help="Course CSV URL or a local copy")
+    parser.add_argument("--data", default=LOCAL_DATA if LOCAL_DATA.is_file() else SOURCE,
+                        help="CSV path or URL")
     parser.add_argument("--output", type=Path, default=Path("outputs"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)

@@ -8,7 +8,7 @@ How are home characteristics associated with sale prices in King County, Washing
 
 ## Data and methods
 
-The data are the King County housing sales CSV distributed with the IBM Skills Network course lab. The script reads the [course-hosted CSV](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-DA0101EN-SkillsNetwork/labs/FinalModule_Coursera/data/kc_house_data_NaN.csv) directly or accepts a local CSV. The source file and course template are omitted from this repository. Consult the provider’s terms before redistributing either.
+The repository includes [the analysis dataset](king-county-housing-analysis.csv), with 21,613 rows and the 12 fields used by the script. The [underlying King County sales dataset](https://www.kaggle.com/datasets/harlfoxem/housesalesprediction) is published under CC0. The subset preserves the inputs and missing values used in the [IBM Skills Network course CSV](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-DA0101EN-SkillsNetwork/labs/FinalModule_Coursera/data/kc_house_data_NaN.csv). It excludes record identifiers, sale dates, ZIP codes, and longitude.
 
 The analysis compares waterfront and non-waterfront prices, plots above-ground floor area against prices, fills missing bedroom and bathroom counts with their column means, and compares ordinary least squares with ridge regression. Holdout models use an 85/15 random split. Tools include pandas, Matplotlib, seaborn, and scikit-learn.
 
@@ -35,4 +35,4 @@ python -m pip install -r requirements.txt
 python analysis.py
 ```
 
-The script prints model scores and writes fresh figures to `outputs/`. For an offline run, download the course CSV separately and use `python analysis.py --data path/to/kc_house_data_NaN.csv`.
+The script prints model scores and writes fresh figures to `outputs/`. The script reads the included CSV by default. To use a downloaded copy of the original course file, run `python analysis.py --data path/to/kc_house_data_NaN.csv`.
