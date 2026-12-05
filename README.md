@@ -1,2 +1,38 @@
-# cisc7204-assignment-01
-King County house price analysis and regression models for CISC7204 Assignment 01.
+# King County House Price Analysis
+
+CISC7204 Assignment 01 · Woody Si
+
+## Research question
+
+How are home characteristics associated with sale prices in King County, Washington, and how well can different regression models predict prices for held-out sales?
+
+## Data and methods
+
+The data are the King County housing sales CSV distributed with the IBM Skills Network course lab. The script reads the [course-hosted CSV](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-DA0101EN-SkillsNetwork/labs/FinalModule_Coursera/data/kc_house_data_NaN.csv) directly or accepts a local CSV. The source file and course template are omitted from this repository. Consult the provider’s terms before redistributing either.
+
+The analysis compares waterfront and non-waterfront prices, plots above-ground floor area against prices, fills missing bedroom and bathroom counts with their column means, and compares ordinary least squares with ridge regression. Holdout models use an 85/15 random split. Tools include pandas, Matplotlib, seaborn, and scikit-learn.
+
+## Findings and limitation
+
+- Living area alone had an in-sample R² of about **0.493**. The multiple linear model had an in-sample R² of about **0.658**.
+- On the assignment’s holdout split, linear ridge had an R² of **0.648**, compared with **0.700** for quadratic ridge.
+- A single random split assesses performance within this dataset. A time-based split and imputation fitted only on training data would provide a stronger test for future sales.
+
+## Visualizations
+
+![Boxplots comparing sale price distributions for waterfront and non-waterfront homes](waterfront-prices.png)
+
+![Scatterplot and fitted line showing sale prices versus above-ground floor area](price-by-floor-area.png)
+
+The images above are saved outputs from the submitted assignment. The script reproduces the same comparisons with explicit axis units.
+
+## Reproduce the analysis
+
+From the repository root, using Python 3.11 or newer:
+
+```sh
+python -m pip install -r requirements.txt
+python analysis.py
+```
+
+The script prints model scores and writes fresh figures to `outputs/`. For an offline run, download the course CSV separately and use `python analysis.py --data path/to/kc_house_data_NaN.csv`.
